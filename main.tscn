@@ -1,0 +1,151 @@
+[gd_scene load_steps=16 format=3 uid="uid://d2pqxmmsmrb5d"]
+
+[ext_resource type="Script" uid="uid://dtqy0ubyg0eo" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://bfrja1sop843w" path="res://arte/bola1.png" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://dnfmk5rqu58jt" path="res://arte/bola2.png" id="3_1bvp3"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h2yge"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7dm0k"]
+radius = 59.2115
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1bvp3"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
+radius = 58.0086
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lquwl"]
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(672, 20.4999)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7mycd"]
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(23, 674)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_272bh"]
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(1187, 31)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5vw27"]
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(1161, 30)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_ig7tw")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 271.0
+offset_right = 759.0
+offset_bottom = 665.0
+color = Color(0.867131, 0.876863, 0.86504, 1)
+
+[node name="bola1" type="RigidBody2D" parent="."]
+position = Vector2(-117, -133)
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="bola1"]
+position = Vector2(814.096, 310.281)
+rotation = 3.14159
+scale = Vector2(0.254492, -0.251591)
+texture = ExtResource("2_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bola1"]
+position = Vector2(814.095, 310.233)
+shape = SubResource("CircleShape2D_7dm0k")
+
+[node name="Label" type="Label" parent="bola1"]
+offset_left = 786.0
+offset_top = 290.0
+offset_right = 841.0
+offset_bottom = 335.0
+theme_override_font_sizes/font_size = 32
+text = "100"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SpawnPoint" type="Marker2D" parent="bola1"]
+position = Vector2(814, 314)
+
+[node name="bola2" type="RigidBody2D" parent="."]
+position = Vector2(176, 283)
+physics_material_override = SubResource("PhysicsMaterial_1bvp3")
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="bola2"]
+position = Vector2(245.5, 200)
+scale = Vector2(0.241517, 0.240964)
+texture = ExtResource("3_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bola2"]
+position = Vector2(246, 200)
+shape = SubResource("CircleShape2D_ig7tw")
+debug_color = Color(0.918422, 6.69017e-05, 0.702184, 0.42)
+
+[node name="Label" type="Label" parent="bola2"]
+offset_left = 216.0
+offset_top = 175.0
+offset_right = 271.0
+offset_bottom = 268.0
+theme_override_font_sizes/font_size = 32
+text = "100
+"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SpawnLaser" type="Marker2D" parent="bola2"]
+position = Vector2(242, 198)
+
+[node name="pared der" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pared der"]
+position = Vector2(766, 335)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="pared izq" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_7mycd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pared izq"]
+position = Vector2(268, 333)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="pared arr" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_272bh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pared arr"]
+position = Vector2(588, -16)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="pared abj" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_5vw27")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pared abj"]
+position = Vector2(577, 667)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="resultado" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="resultado"]
+offset_left = 419.0
+offset_top = 322.0
+offset_right = 646.0
+offset_bottom = 345.0
+theme_override_font_sizes/font_size = 31
